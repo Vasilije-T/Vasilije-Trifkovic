@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Interactive Supplementary Figures</title>
+
+<style>
+
+/* =========================================================
+   COLOR PALETTE
+   ========================================================= */
+
+:root {
+
+  --green-dark: #18392e;
+  --green: #326b50;
+  --green-light: #e3efe7;
+
+  --background: #f4f6f5;
+  --border: #dce3df;
+  --text: #24332b;
+  --muted: #718078;
+
+}
+
+/* =========================================================
+   GENERAL PAGE DESIGN
+   ========================================================= */
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: var(--background);
+
+  color: var(--text);
+
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+
+  background: var(--green-dark);
+
+  color: white;
+
+  padding: 24px 30px;
+
+}
+
+.header h1 {
+
+  margin: 0 0 8px 0;
+
+  font-size: 27px;
+
+  font-weight: 600;
+
+}
+
+.header p {
+
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #c6d9ce;
+
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.layout {
+
+  display: flex;
+
+  min-height: calc(100vh - 105px);
+
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+
+  width: 360px;
+
+  flex-shrink: 0;
+
+  background: white;
+
+  border-right: 1px solid var(--border);
+
+  padding: 18px 12px;
+
+  overflow-y: auto;
+
+}
+
+.sidebar-heading {
+
+  font-size: 12px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.5px;
+
+  color: var(--muted);
+
+  padding: 8px 12px 15px;
+
+}
+
+/* =========================================================
+   CATEGORY HEADINGS
+   ========================================================= */
+
+.group-title {
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  text-transform: none;
+
+  letter-spacing: 0;
+
+  line-height: 1.5;
+
+  color: var(--green);
+
+  margin: 22px 10px 8px;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+/* =========================================================
+   NAVIGATION BUTTONS
+   ========================================================= */
+
+.nav-button {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  width: 100%;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  padding: 11px 10px;
+
+  margin: 3px 0;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: background 0.15s;
+
+}
+
+.nav-button:hover {
+
+  background: #f0f4f1;
+
+}
+
+.nav-button.active {
+
+  background: var(--green-light);
+
+  color: var(--green-dark);
+
+  font-weight: bold;
+
+}
+
+.nav-button:focus-visible {
+
+  outline: 2px solid var(--green);
+
+  outline-offset: 2px;
+
+}
+
+.figure-number {
+
+  font-size: 11px;
+
+  color: var(--muted);
+
+  min-width: 22px;
+
+  flex-shrink: 0;
+
+  padding-top: 2px;
+
+}
+
+.figure-label {
+
+  flex: 1;
+
+  overflow-wrap: anywhere;
+
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main {
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 22px;
+
+}
+
+.figure-panel {
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+}
+
+/* =========================================================
+   FIGURE HEADER
+   ========================================================= */
+
+.figure-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  padding: 18px 22px;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+.figure-header h2 {
+
+  margin: 6px 0 0 0;
+
+  font-size: 20px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+}
+
+.figure-counter {
+
+  font-size: 12px;
+
+  color: var(--muted);
+
+  margin-bottom: 6px;
+
+}
+
+.figure-category {
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  color: var(--green);
+
+  margin-bottom: 5px;
+
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.toolbar {
+
+  display: flex;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+}
+
+.tool-button {
+
+  border: 1px solid var(--border);
+
+  background: white;
+
+  color: var(--green-dark);
+
+  border-radius: 5px;
+
+  padding: 9px 13px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: background 0.15s;
+
+}
+
+.tool-button:hover {
+
+  background: var(--green-light);
+
+}
+
+/* =========================================================
+   INTERACTIVE FIGURE VIEWER
+   ========================================================= */
+
+iframe {
+
+  display: block;
+
+  width: 100%;
+
+  height: 78vh;
+
+  min-height: 600px;
+
+  border: none;
+
+  background: white;
+
+}
+
+/* =========================================================
+   FULLSCREEN MODE
+   ========================================================= */
+
+.figure-panel:fullscreen {
+
+  display: flex;
+
+  flex-direction: column;
+
+  border: none;
+
+  border-radius: 0;
+
+  background: white;
+
+}
+
+.figure-panel:fullscreen iframe {
+
+  flex: 1;
+
+  height: auto;
+
+  min-height: 0;
+
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+
+  padding: 15px 4px;
+
+  font-size: 12px;
+
+  color: var(--muted);
+
+  line-height: 1.6;
+
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .layout {
+
+    flex-direction: column;
+
+  }
+
+  .sidebar {
+
+    width: 100%;
+
+    max-height: 350px;
+
+    border-right: none;
+
+    border-bottom: 1px solid var(--border);
+
+  }
+
+  .main {
+
+    padding: 10px;
+
+  }
+
+  .header {
+
+    padding: 20px;
+
+  }
+
+  .header h1 {
+
+    font-size: 22px;
+
+  }
+
+  .figure-header {
+
+    padding: 15px;
+
+  }
+
+  .figure-header h2 {
+
+    font-size: 17px;
+
+  }
+
+  iframe {
+
+    min-height: 500px;
+
+    height: 75vh;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ======================================================
+     PAGE HEADER
+     ====================================================== -->
+
+<header class="header">
+
+  <h1>Interactive Supplementary Figures</h1>
+
+  <p>Interactive probability and error diagrams</p>
+
+</header>
+
+<!-- ======================================================
+     MAIN LAYOUT
+     ====================================================== -->
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<div class="sidebar-heading">
+
+  Supplementary figures
+
+</div>
+
+
+<div class="group-title">DBH measurement error – Low-cost LiDAR</div>
+<button class="nav-button" data-url="Error_diagrams_L2/interactive_dbh_gc.html" data-title="DBH × Gini coefficient of DBH distribution (GC)" data-group="DBH measurement error – Low-cost LiDAR" data-id="1" onclick="loadFigure(this)"><span class="figure-number">01</span><span class="figure-label">DBH × Gini coefficient of DBH distribution (GC)</span></button>
+<button class="nav-button" data-url="Error_diagrams_L2/interactive_dbh_vci.html" data-title="DBH × Vertical height-distribution entropy index (VCI)" data-group="DBH measurement error – Low-cost LiDAR" data-id="2" onclick="loadFigure(this)"><span class="figure-number">02</span><span class="figure-label">DBH × Vertical height-distribution entropy index (VCI)</span></button>
+<div class="group-title">DBH measurement error – Professional LiDAR</div>
+<button class="nav-button" data-url="Error_diagrams/interactive_dbh_shannon.html" data-title="DBH × Shannon–Wiener diversity index (H′)" data-group="DBH measurement error – Professional LiDAR" data-id="3" onclick="loadFigure(this)"><span class="figure-number">03</span><span class="figure-label">DBH × Shannon–Wiener diversity index (H′)</span></button>
+<button class="nav-button" data-url="Error_diagrams/interactive_dbh_hegyi.html" data-title="DBH × Hegyi&#39;s competition index (CI_Hegyi)" data-group="DBH measurement error – Professional LiDAR" data-id="4" onclick="loadFigure(this)"><span class="figure-number">04</span><span class="figure-label">DBH × Hegyi&#39;s competition index (CI_Hegyi)</span></button>
+<div class="group-title">Non-detected trees – Low-cost LiDAR</div>
+<button class="nav-button" data-url="NDT_L2_diagrams/isolation_idx_prob.html" data-title="Tree isolation index (ISO)" data-group="Non-detected trees – Low-cost LiDAR" data-id="5" onclick="loadFigure(this)"><span class="figure-number">05</span><span class="figure-label">Tree isolation index (ISO)</span></button>
+<button class="nav-button" data-url="NDT_L2_diagrams/GC_DBH_m_prob.html" data-title="Gini coefficient of DBH distribution (GC)" data-group="Non-detected trees – Low-cost LiDAR" data-id="6" onclick="loadFigure(this)"><span class="figure-number">06</span><span class="figure-label">Gini coefficient of DBH distribution (GC)</span></button>
+<div class="group-title">Non-detected trees – Professional LiDAR</div>
+<button class="nav-button" data-url="NDT_L1_diagrams/height_entropy_prob.html" data-title="Vertical height-distribution entropy index (VCI)" data-group="Non-detected trees – Professional LiDAR" data-id="7" onclick="loadFigure(this)"><span class="figure-number">07</span><span class="figure-label">Vertical height-distribution entropy index (VCI)</span></button>
+<button class="nav-button" data-url="NDT_L1_diagrams/n_other_sp_5m_prob.html" data-title="Number of other-species neighbours within 5 m (M_other(5m))" data-group="Non-detected trees – Professional LiDAR" data-id="8" onclick="loadFigure(this)"><span class="figure-number">08</span><span class="figure-label">Number of other-species neighbours within 5 m (M_other(5m))</span></button>
+<button class="nav-button" data-url="NDT_L1_diagrams/penetration_rate_prob.html" data-title="Canopy penetration rate (PR_&lt;2m)" data-group="Non-detected trees – Professional LiDAR" data-id="9" onclick="loadFigure(this)"><span class="figure-number">09</span><span class="figure-label">Canopy penetration rate (PR_&lt;2m)</span></button>
+<button class="nav-button" data-url="NDT_L1_diagrams/prop_midstory_prob.html" data-title="Midstory-layer point proportion (P_mid)" data-group="Non-detected trees – Professional LiDAR" data-id="10" onclick="loadFigure(this)"><span class="figure-number">10</span><span class="figure-label">Midstory-layer point proportion (P_mid)</span></button>
+<button class="nav-button" data-url="NDT_L1_diagrams/Shannon_prob.html" data-title="Shannon–Wiener diversity index (H′)" data-group="Non-detected trees – Professional LiDAR" data-id="11" onclick="loadFigure(this)"><span class="figure-number">11</span><span class="figure-label">Shannon–Wiener diversity index (H′)</span></button>
+<div class="group-title">Ghost trees – Low-cost LiDAR</div>
+<button class="nav-button" data-url="GT_L2_diagrams/prop_ground_prop_overstory_prob.html" data-title="Ground-return point proportion (P_ground) × Overstory-layer point proportion (P_over)" data-group="Ghost trees – Low-cost LiDAR" data-id="12" onclick="loadFigure(this)"><span class="figure-number">12</span><span class="figure-label">Ground-return point proportion (P_ground) × Overstory-layer point proportion (P_over)</span></button>
+<div class="group-title">Ghost trees – Professional LiDAR</div>
+<button class="nav-button" data-url="GT_L1_diagrams/prop_ground_height_entropy_prob.html" data-title="Ground-return point proportion (P_ground) × Vertical height-distribution entropy index (VCI)" data-group="Ghost trees – Professional LiDAR" data-id="13" onclick="loadFigure(this)"><span class="figure-number">13</span><span class="figure-label">Ground-return point proportion (P_ground) × Vertical height-distribution entropy index (VCI)</span></button>
+
+
+</aside>
+
+<main class="main">
+
+<div class="figure-panel" id="figure-panel">
+
+  <!-- Figure title and category -->
+
+  <div class="figure-header">
+
+    <div>
+
+      <div class="figure-counter"
+           id="figure-counter">
+
+        Interactive figure
+
+      </div>
+
+      <div class="figure-category"
+           id="figure-category">
+
+      </div>
+
+      <h2 id="figure-title">
+
+        Select a figure
+
+      </h2>
+
+    </div>
+
+    <!-- Navigation toolbar -->
+
+    <div class="toolbar">
+
+      <button class="tool-button"
+              onclick="previousFigure()">
+
+        &#8592; Previous
+
+      </button>
+
+      <button class="tool-button"
+              onclick="nextFigure()">
+
+        Next &#8594;
+
+      </button>
+
+      <button class="tool-button"
+              onclick="openNewTab()">
+
+        Open in new tab &#8599;
+
+      </button>
+
+      <button class="tool-button"
+              id="fullscreen-button"
+              onclick="toggleFullscreen()">
+
+        Full screen
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Interactive HTML figure -->
+
+  <iframe id="figure-frame"
+          title="Interactive supplementary figure"
+          allowfullscreen>
+
+  </iframe>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="footer">
+
+  Interactive supplementary material
+
+  <br>
+
+  Select a figure from the navigation menu.
+  Use the interactive controls available within
+  each individual figure.
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- ======================================================
+     JAVASCRIPT
+     ====================================================== -->
+
+<script>
+
+const buttons = Array.from(
+
+  document.querySelectorAll(".nav-button")
+
+);
+
+let currentIndex = -1;
+
+let currentURL = "";
+
+/* =========================================================
+   LOAD SELECTED FIGURE
+   ========================================================= */
+
+function loadFigure(button) {
+
+  if (!button) return;
+
+  currentIndex = buttons.indexOf(button);
+
+  currentURL = button.dataset.url;
+
+  const frame = document.getElementById("figure-frame");
+
+  frame.src = currentURL;
+
+  frame.title = button.dataset.title;
+
+  document.getElementById("figure-title").textContent =
+    button.dataset.title;
+
+  document.getElementById("figure-category").textContent =
+    button.dataset.group;
+
+  document.getElementById("figure-counter").textContent =
+
+    "Interactive figure " +
+
+    (currentIndex + 1) +
+
+    " of " +
+
+    buttons.length;
+
+  buttons.forEach(function(b) {
+
+    b.classList.remove("active");
+
+    b.removeAttribute("aria-current");
+
+  });
+
+  button.classList.add("active");
+
+  button.setAttribute("aria-current", "true");
+
+  const newHash = "figure-" + button.dataset.id;
+
+  if (window.location.hash !== "#" + newHash) {
+
+    window.location.hash = newHash;
+
+  }
+
+}
+
+/* =========================================================
+   PREVIOUS FIGURE
+   ========================================================= */
+
+function previousFigure() {
+
+  const index =
+
+    (currentIndex - 1 + buttons.length) %
+
+    buttons.length;
+
+  loadFigure(buttons[index]);
+
+}
+
+/* =========================================================
+   NEXT FIGURE
+   ========================================================= */
+
+function nextFigure() {
+
+  const index =
+
+    (currentIndex + 1) %
+
+    buttons.length;
+
+  loadFigure(buttons[index]);
+
+}
+
+/* =========================================================
+   OPEN FIGURE IN NEW TAB
+   ========================================================= */
+
+function openNewTab() {
+
+  if (currentURL) {
+
+    window.open(
+
+      currentURL,
+
+      "_blank",
+
+      "noopener"
+
+    );
+
+  }
+
+}
+
+/* =========================================================
+   FULLSCREEN MODE
+   ========================================================= */
+
+function toggleFullscreen() {
+
+  const panel =
+
+    document.getElementById("figure-panel");
+
+  if (!document.fullscreenElement) {
+
+    if (panel.requestFullscreen) {
+
+      panel.requestFullscreen().catch(function() {
+
+        alert("Full-screen mode is not available in this browser.");
+
+      });
+
+    } else {
+
+      alert("Full-screen mode is not available in this browser.");
+
+    }
+
+  } else {
+
+    if (document.exitFullscreen) {
+
+      document.exitFullscreen();
+
+    }
+
+  }
+
+}
+
+/* Update fullscreen button text */
+
+document.addEventListener(
+
+  "fullscreenchange",
+
+  function() {
+
+    document.getElementById(
+      "fullscreen-button"
+    ).textContent =
+
+      document.fullscreenElement
+
+      ? "Exit full screen"
+
+      : "Full screen";
+
+  }
+
+);
+
+/* =========================================================
+   LOAD FIGURE FROM URL HASH
+   ========================================================= */
+
+function loadFromHash() {
+
+  const figureID =
+
+    window.location.hash.replace("#figure-", "");
+
+  const selected = buttons.find(function(button) {
+
+    return button.dataset.id === figureID;
+
+  });
+
+  if (selected) {
+
+    loadFigure(selected);
+
+  } else if (buttons.length > 0) {
+
+    loadFigure(buttons[0]);
+
+  }
+
+}
+
+/* =========================================================
+   HANDLE URL CHANGES
+   ========================================================= */
+
+window.addEventListener(
+
+  "hashchange",
+
+  function() {
+
+    const figureID =
+
+      window.location.hash.replace("#figure-", "");
+
+    if (
+
+      !buttons[currentIndex] ||
+
+      buttons[currentIndex].dataset.id !== figureID
+
+    ) {
+
+      loadFromHash();
+
+    }
+
+  }
+
+);
+
+/* =========================================================
+   INITIAL FIGURE
+   ========================================================= */
+
+loadFromHash();
+
+</script>
+
+</body>
+
+</html>
+
+
